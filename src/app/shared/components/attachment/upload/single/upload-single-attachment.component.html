@@ -1,0 +1,15 @@
+<input type="file" class="form-control" [disabled]="uploading" (change)="onSelect($event)" />
+
+@if (file) {
+<div class="d-flex flex-wrap gap-2 mt-2">
+  <div class="d-inline-flex align-items-center gap-2 border rounded px-2 py-1">
+    <a class="text-secondary text-decoration-none pe-none" aria-disabled="true" (click)="$event.preventDefault()">
+      {{ file.name }}
+    </a>
+    <button type="button" class="btn btn-outline-danger btn-sm py-0 px-1 lh-1" aria-label="Remove file"
+      [disabled]="uploading" (click)="onRemove()">
+      &times;
+    </button>
+  </div>
+</div>
+}

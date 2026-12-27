@@ -9,10 +9,15 @@ export * from './dialog/header/dialog-header.component';
 export * from './dialog/confirm/dialog-confirm.component';
 export * from './dialog/work-item/upsert/upsert-work-item-dialog.component';
 
+export * from './side-drawer/side-drawer.component';
+
 export * from './work-item/manage/work-item-manage.component';
 
 // Comment
 export * from './comment/manage/comment-manage.component';
 export * from './comment/upsert/comment-upsert.component';
 
-export * from './side-drawer/side-drawer.component';
+
+// Attachment 
+export * from './attachment/manage/single/manage-single-attachment.component';
+export * from './attachment/upload/single/upload-single-attachment.component';

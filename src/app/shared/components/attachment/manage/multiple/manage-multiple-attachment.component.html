@@ -1,0 +1,25 @@
+<div>
+    @if (canShowUploadAndRemoveButton) {
+    <app-upload-multiple-attachment (uploaded)="uploaded.emit()" />
+    }
+
+    @if (items.length > 0) {
+    <div class="d-flex flex-wrap gap-2 mt-2">
+        @for (item of items; track item.id) {
+        @if (!AppUtil.isNullOrEmpty(item.filePath)) {
+        <div class="d-inline-flex align-items-center gap-2 border rounded px-2 py-1">
+            <a [href]="item.filePath" target="_blank" rel="noopener noreferrer">
+                {{ item.originalFileName || item.fileName }}
+            </a>
+            @if (canShowUploadAndRemoveButton) {
+            <button type="button" class="btn btn-outline-danger btn-sm py-0 px-1 lh-1" aria-label="Remove file"
+                (click)="onDeleteFile(item)">
+                &times;
+            </button>
+            }
+        </div>
+        }
+        }
+    </div>
+    }
+</div>

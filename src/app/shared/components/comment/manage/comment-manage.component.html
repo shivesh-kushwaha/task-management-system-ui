@@ -6,7 +6,8 @@
         </button>
         } @else {
         <app-comment-upsert class="col-12" [id]="selectedId" [type]="type" [typeId]="typeId" [description]="description"
-            (commentAddedOrUpdatedEvent)="onCommentSaved($event)" (cancelled)="onCancelUpsert()"></app-comment-upsert>
+            [attachments]="attachments" (commentAddedOrUpdatedEvent)="onCommentSaved($event)"
+            (cancelled)="onCancelUpsert()"></app-comment-upsert>
         }
     </div>
 
@@ -26,6 +27,15 @@
             </div>
             <hr />
             <p class="mb-2">{{ comment.description }}</p>
+
+            @if(comment.attachments && comment.attachments.length > 0) {
+            <div class="mt-4">
+                <strong>Attachments: </strong>
+                <app-manage-multiple-attachment [canShowUploadAndRemoveButton]="false"
+                    [attachments]="comment.attachments" />
+            </div>
+            }
+
             @if (comment.isLoggedUser) {
             <div class="d-flex justify-content-end gap-2">
                 <button class="btn btn-sm btn-outline-primary" (click)="onEditComment(comment)">

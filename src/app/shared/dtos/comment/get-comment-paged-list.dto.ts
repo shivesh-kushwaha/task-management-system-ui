@@ -1,5 +1,6 @@
 import { TypeEnum } from '../../../core/enums';
 import { RecordStatusEnum } from '../../../core/enums';
+import { IGetAttachmentDto } from '../attachment/get-attachment.dto';
 
 export interface IGetCommentPagedListDto {
     id: number;
@@ -15,6 +16,7 @@ export interface IGetCommentPagedListDto {
     deletedById?: number | null;
     createdByFirstName?: string | null;
     createdByLastName?: string | null;
+    attachments: IGetAttachmentDto[];
 
     // Extra properties
     isLoggedUser: boolean;

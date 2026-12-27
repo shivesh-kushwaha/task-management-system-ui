@@ -99,6 +99,11 @@
                             <i class="bi bi-pencil"></i>
                         </button>
                         }
+                        @if (canViewComment) {
+                        <button class="btn btn-sm btn-outline-info me-1" (click)="openCommentDrawer(item)">
+                            <i class="bi bi-chat-dots"></i>
+                        </button>
+                        }
                         @if (canView) {
                         <button class="btn btn-sm btn-outline-secondary me-1" (click)="onViewWorkItem(item)">
                             <i class="bi bi-eye"></i>
@@ -125,7 +130,20 @@
     }
 </section>
 
+<!-- Dialogs -->
 <section>
     <app-upsert-work-item-dialog></app-upsert-work-item-dialog>
     <app-dialog-confirm></app-dialog-confirm>
+</section>
+
+
+<!-- Side drawers -->
+<section>
+    @if (isDrawerOpen) {
+    <app-side-drawer [(visible)]="isDrawerOpen" [title]="DrawerTitleEnum.Comment" (closed)="isDrawerOpen = false">
+        @if (selectedWorkItem > 0) {
+        <app-comment-manage [type]="TypeEnum.Project" [typeId]="selectedWorkItem"></app-comment-manage>
+        }
+    </app-side-drawer>
+    }
 </section>

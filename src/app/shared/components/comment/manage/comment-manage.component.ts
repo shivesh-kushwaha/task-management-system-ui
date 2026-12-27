@@ -2,7 +2,7 @@ import { ChangeDetectorRef, Component, Input, OnChanges, OnInit } from '@angular
 import { ToastrService } from 'ngx-toastr';
 import { TypeEnum } from '../../../../core/enums';
 import { CommentService, TokenService } from '../../../services';
-import { IGetCommentPagedListDto, IGetCommentPagedListRequestDto, IPagedListResponseDto } from '../../../dtos';
+import { IGetAttachmentDto, IGetCommentPagedListDto, IGetCommentPagedListRequestDto, IPagedListResponseDto } from '../../../dtos';
 import { take } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 import { AppUtil } from '../../../../core/utils/app.util';
@@ -17,6 +17,7 @@ export class CommentManageComponent implements OnChanges {
     @Input() typeId: number = 0;
 
     protected comments: IGetCommentPagedListDto[] = [];
+    protected attachments: IGetAttachmentDto[] = [];
     protected totalCount: number = 0;
     protected request: IGetCommentPagedListRequestDto;
     protected isLoading = false;
@@ -56,12 +57,15 @@ export class CommentManageComponent implements OnChanges {
         this.selectedId = 0;
         this.description = AppUtil.EmptyString;
         this.showAddButton = false;
+        this.attachments = [];
     }
 
     protected onEditComment(comment: IGetCommentPagedListDto): void {
         this.selectedId = comment.id;
         this.description = comment.description;
         this.showAddButton = false;
+        this.attachments = comment.attachments;
+        this.comments = this.comments.filter(x => x.id != comment.id);
     }
 
     protected onDeleteComment(comment: IGetCommentPagedListDto): void {
@@ -91,7 +95,13 @@ export class CommentManageComponent implements OnChanges {
         this.isLoading = true;
         this._commentService.getPagedList(this.request).pipe(take(1)).subscribe({
             next: (response: IPagedListResponseDto<IGetCommentPagedListDto>) => {
-                this.comments = response.items;
+                this.comments = response.items.map((comment) => ({
+                    ...comment,
+                    attachments: (comment.attachments ?? []).map((att) => ({
+                        ...att,
+                        filePath: AppUtil.getFileUrl(att.filePath),
+                    })),
+                }));
                 this._assignIsLoggedInUser();
                 this.totalCount = response.totalCount;
                 this.isLoading = false;
@@ -117,6 +127,5 @@ export class CommentManageComponent implements OnChanges {
 
     private _assignIsLoggedInUser(): void {
         this.comments.forEach(x => x.isLoggedUser = x.createdById === this._tokenService.getUserId());
-        console.log(this._tokenService.getUserId(), this.comments);
     }
 }

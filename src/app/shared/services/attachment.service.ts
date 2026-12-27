@@ -30,4 +30,13 @@ export class AttachmentService {
 
         return this._http.post(`${this._apiEndpoint}/upload-multiple`, formData);
     }
+
+    public deleteSingle(id: number): Observable<any> {
+        return this._http.delete(`${this._apiEndpoint}/delete-single/${id}`);
+    }
+
+    public deleteMultiple(ids: Array<number>): Observable<any> {
+        const query = ids.map(id => `ids=${id}`).join('&');
+        return this._http.delete(`${this._apiEndpoint}/delete-multiple?${query}`);
+    }
 }

@@ -22,3 +22,6 @@ export * from './comment/add-comment.dto';
 export * from './comment/update-comment.dto';
 export * from './comment/get-comment-paged-list-request.dto';
 export * from './comment/get-comment-paged-list.dto';
+
+// Attachment
+export * from './attachment/get-attachment.dto';

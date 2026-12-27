@@ -1,7 +1,7 @@
 <form [formGroup]="form" (ngSubmit)="onSubmit()">
     <div class="mb-2">
-        <textarea class="form-control" [maxlength]="500" formControlName="description" rows="3" placeholder="Write a comment..."
-            [ngClass]="{
+        <textarea class="form-control" [maxlength]="500" formControlName="description" rows="3"
+            placeholder="Write a comment..." [ngClass]="{
         'is-invalid': f['description']?.invalid && f['description']?.touched
       }"></textarea>
         @if (f['description']?.invalid && f['description']?.touched) {
@@ -15,6 +15,11 @@
         </div>
         }
     </div>
+
+    <div class="mb-2">
+        <app-manage-multiple-attachment [attachments]="attachments" [canShowUploadAndRemoveButton]="true" />
+    </div>
+
     <div class="d-flex justify-content-end gap-2">
         <button type="button" class="btn btn-danger btn-sm" (click)="onCancel()">Cancel</button>
         <button type="submit" class="btn btn-primary btn-sm" [disabled]="form.invalid">

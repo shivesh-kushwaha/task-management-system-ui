@@ -24,10 +24,15 @@ import {
     CommentManageComponent,
     SideDrawerComponent,
     CommentUpsertComponent,
+
+    UploadSingleAttachmentComponent,
+    ManageSingleAttachmentComponent
 } from './components';
 import { TableSortHeaderComponent } from './components/table-sort-header/table-sort-header.component';
 import { WorkItemDetailComponent } from './components/work-item/detail/work-item-detail.component';
 import { CommentService } from './services/comment.service';
+import { UploadMultipleAttachmentComponent } from './components/attachment/upload/multiple/upload-multiple-attachment.component';
+import { ManageMultipleAttachmentComponent } from './components/attachment/manage/multiple/manage-multiple-attachment.component';
 
 @NgModule({
     declarations: [
@@ -46,6 +51,11 @@ import { CommentService } from './services/comment.service';
         DialogConfirmComponent,
         SideDrawerComponent,
         CommentUpsertComponent,
+
+        UploadSingleAttachmentComponent,
+        ManageSingleAttachmentComponent,
+        UploadMultipleAttachmentComponent,
+        ManageMultipleAttachmentComponent,
     ],
     imports: [
         CommonModule,

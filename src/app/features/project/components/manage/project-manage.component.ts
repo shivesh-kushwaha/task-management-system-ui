@@ -36,12 +36,14 @@ export class ProjectManageComponent implements OnInit, OnDestroy {
     protected canUpdate: boolean = false;
     protected canDelete: boolean = false;
     protected canView: boolean = false;
+    protected canViewComment: boolean = false;
 
     protected readonly AppUtil = AppUtil;
     protected readonly ProjectTypeEnum = ProjectTypeEnum;
     protected readonly ModuleTitleEnum = ModuleTitleEnum;
     protected readonly TypeEnum = TypeEnum;
     protected readonly DrawerTitleEnum = DrawerTitleEnum;
+
 
     projectColumnName = {
         Name: 'name',
@@ -210,5 +212,6 @@ export class ProjectManageComponent implements OnInit, OnDestroy {
         this.canAdd = PermissionStore.hasAny([this.permissionCodeConstant.Project.AddProject]);
         this.canDelete = PermissionStore.hasAny([this.permissionCodeConstant.Project.DeleteProject]);
         this.canUpdate = PermissionStore.hasAny([this.permissionCodeConstant.Project.UpdateProject]);
+        this.canViewComment = PermissionStore.hasAny([this.permissionCodeConstant.Comment.ViewComment]);
     }
 }

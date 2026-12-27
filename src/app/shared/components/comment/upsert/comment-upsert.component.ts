@@ -1,12 +1,13 @@
-import { Component, Input, Output, EventEmitter, OnChanges } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnChanges, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { take } from 'rxjs';
+import { Observable, of, switchMap, take } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
 import { HttpErrorResponse } from '@angular/common/http';
 import { TypeEnum } from '../../../../core/enums';
-import { IAddCommentDto, IUpdateCommentDto } from '../../../dtos';
+import { IAddCommentDto, IGetAttachmentDto, IUpdateCommentDto } from '../../../dtos';
 import { AppUtil } from '../../../../core/utils/app.util';
 import { CommentService } from '../../../services/comment.service';
+import { ManageMultipleAttachmentComponent } from '../../attachment/manage/multiple/manage-multiple-attachment.component';
 
 @Component({
   selector: 'app-comment-upsert',
@@ -18,11 +19,16 @@ export class CommentUpsertComponent implements OnChanges {
   @Input() typeId: number = 0;
   @Input() id: number = 0;
   @Input() description: string = AppUtil.EmptyString;
+  @Input() attachments!: Array<IGetAttachmentDto>;
 
   @Output() commentAddedOrUpdatedEvent = new EventEmitter<boolean>();
   @Output() cancelled = new EventEmitter<void>();
 
+  @ViewChild(ManageMultipleAttachmentComponent) manageMultipleAttachmentComponent!: ManageMultipleAttachmentComponent;
+
   protected form!: FormGroup;
+
+  protected readonly TypeEnum = TypeEnum;
 
   constructor(
     private readonly _fb: FormBuilder,
@@ -74,7 +80,13 @@ export class CommentUpsertComponent implements OnChanges {
       typeId: this.typeId,
     };
 
-    this._commentService.add(payload).pipe(take(1)).subscribe({
+    this._commentService.add(payload).pipe(
+      switchMap((id: number) => {
+        this.id = id;
+        return this._uploadAttachments$();
+      }),
+      take(1),
+    ).subscribe({
       next: () => {
         this._toastr.success('Comment has been added successfully.');
         this.commentAddedOrUpdatedEvent.emit(true);
@@ -94,7 +106,10 @@ export class CommentUpsertComponent implements OnChanges {
       typeId: this.typeId,
     };
 
-    this._commentService.update(payload).pipe(take(1)).subscribe({
+    this._commentService.update(payload).pipe(
+      switchMap(() => this._uploadAttachments$()),
+      take(1),
+    ).subscribe({
       next: () => {
         this._toastr.success('Comment has been updated successfully.');
         this.commentAddedOrUpdatedEvent.emit(true);
@@ -104,6 +119,12 @@ export class CommentUpsertComponent implements OnChanges {
         this._toastr.error(err.error?.message || 'Update failed');
       },
     });
+  }
+
+  private _uploadAttachments$(): Observable<any> {
+    return this.manageMultipleAttachmentComponent
+      ? this.manageMultipleAttachmentComponent.upload$(TypeEnum.Comment, this.id)
+      : of(null);
   }
 
   private _initializeForm(): void {
@@ -127,4 +148,5 @@ export class CommentUpsertComponent implements OnChanges {
   protected get f() {
     return this.form.controls;
   }
+
 }

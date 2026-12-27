@@ -4,7 +4,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { ToastrService } from 'ngx-toastr';
 
 import { AppUtil } from '../../../../core/utils/app.util';
-import { ModuleTitleEnum, SearchTypeEnum, WorkItemTypeEnum } from '../../../../core/enums';
+import { DrawerTitleEnum, ModuleTitleEnum, SearchTypeEnum, TypeEnum, WorkItemTypeEnum } from '../../../../core/enums';
 import { IDialogConfirmDto, IGetWorkItemPagedListDto, IPagedListResponseDto, ISearchEventDto, IWorkItemPagedListRequestDto } from '../../../dtos';
 import { RecordStatusEnum, WorkItemPriorityEnum } from '../../../../core/enums';
 import { DialogConfirmComponent, UpsertWorkItemDialogComponent } from '../..';
@@ -28,11 +28,14 @@ export class WorkItemManageComponent implements OnInit, OnDestroy {
     protected totalCount: number = 0;
     protected id: number = 0;
     protected isLoading = false;
+    protected selectedWorkItem: number = 0;
+    protected isDrawerOpen: boolean = false;
 
     protected canAdd: boolean = false;
     protected canUpdate: boolean = false;
     protected canDelete: boolean = false;
     protected canView: boolean = false;
+    protected canViewComment: boolean = false;
 
     protected request: IWorkItemPagedListRequestDto;
     protected readonly AppUtil = AppUtil;
@@ -40,6 +43,8 @@ export class WorkItemManageComponent implements OnInit, OnDestroy {
     protected readonly WorkItemPriorityEnum = WorkItemPriorityEnum;
     protected readonly ModuleTitleEnum = ModuleTitleEnum;
     protected readonly WorkItemTypeEnum = WorkItemTypeEnum;
+    protected readonly DrawerTitleEnum = DrawerTitleEnum;
+    protected readonly TypeEnum = TypeEnum;
 
     private _destroy$ = new Subject<void>();
     private _workItemIdToDelete: number = 0;
@@ -182,6 +187,11 @@ export class WorkItemManageComponent implements OnInit, OnDestroy {
         this.dialogConfirmComponent.open(dialogConfirmDto);
     }
 
+    protected openCommentDrawer(workItem: IGetWorkItemPagedListDto): void {
+        this.selectedWorkItem = workItem.id;
+        this.isDrawerOpen = true;
+    }
+
     private _loadWorkItems(): void {
         this.request.parentId = this.id ?? null;
         this._workItemService.getPagedList(this.request).subscribe({
@@ -217,5 +227,6 @@ export class WorkItemManageComponent implements OnInit, OnDestroy {
         this.canAdd = PermissionStore.hasAny([this.permissionCodeConstant.Project.AddProject]);
         this.canDelete = PermissionStore.hasAny([this.permissionCodeConstant.Project.DeleteProject]);
         this.canUpdate = PermissionStore.hasAny([this.permissionCodeConstant.Project.UpdateProject]);
+        this.canViewComment = PermissionStore.hasAny([this.permissionCodeConstant.Comment.ViewComment]);
     }
 }

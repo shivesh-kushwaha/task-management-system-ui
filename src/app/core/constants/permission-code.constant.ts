@@ -23,5 +23,18 @@ export const PermissionCodeConstant = {
         ViewWorkItem: 'VIEW_WORK_ITEM',
         UpdateWorkItem: 'UPDATE_WORK_ITEM',
         DeleteWorkItem: 'DELETE_WORK_ITEM',
-    }
+    },
+    Comment: {
+        AddComment: 'ADD_COMMENT',
+        ViewComment: 'VIEW_COMMENT',
+        UpdateComment: 'UPDATE_COMMENT',
+        DeleteComment: 'DELETE_COMMENT',
+    },    
+    Attachment: {
+        AddAttachment: 'ADD_ATTACHMENT',
+        ViewAttachment: 'VIEW_ATTACHMENT',
+        UpdateAttachment: 'UPDATE_ATTACHMENT',
+        DeleteAttachment: 'DELETE_ATTACHMENT',
+    },
+
 } as const;
